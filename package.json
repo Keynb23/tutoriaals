@@ -1,0 +1,11 @@
+{
+  "name": "js-ts-tutorials",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:server & npm run dev:client",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "start:server": "cd server && npm run start",
+    "install:all": "cd client && npm install && cd ../server && npm install"
+  }
+}

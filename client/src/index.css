@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ── CSS Custom Properties ──────────────────────────────────────────────────
+   These are set by themeStore.ts via applyTheme().
+   Defaults here are the dark mode fallback (prevents flash before JS runs).
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --accent:        oklch(0.72 0.22 280);
+  --accent-muted:  oklch(0.45 0.176 280);
+  --accent-bg:     oklch(0.18 0.066 280);
+  --accent-border: oklch(0.08 0.11 280);
+
+  --bg:            #000000;
+  --bg-surface:    #0a0a0a;
+  --bg-elevated:   #111111;
+  --bg-hover:      #1a1a1a;
+  --border:        #1f1f1f;
+  --border-muted:  #141414;
+
+  --text:          #a1a1aa;
+  --text-strong:   #fafafa;
+  --text-muted:    #52525b;
+}
+
+/* ── Tailwind theme extension — map CSS vars to utility classes ─────────────
+   Using @theme so Tailwind 4 picks them up as design tokens.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-accent:        var(--accent);
+  --color-accent-muted:  var(--accent-muted);
+  --color-accent-bg:     var(--accent-bg);
+  --color-accent-border: var(--accent-border);
+
+  --color-surface:       var(--bg-surface);
+  --color-elevated:      var(--bg-elevated);
+  --color-hover:         var(--bg-hover);
+  --color-app-border:    var(--border);
+  --color-border-muted:  var(--border-muted);
+
+  --color-text:          var(--text);
+  --color-text-strong:   var(--text-strong);
+  --color-text-muted:    var(--text-muted);
+}
+
+@layer base {
+  html {
+    /* Force dark background immediately before JS runs */
+    background-color: #000;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text-strong);
+    font-family: system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  ::selection {
+    background-color: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
